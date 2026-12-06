@@ -104,7 +104,7 @@ INCLUDES=(
 
 # Optional size report
 if [[ -n "${SIZE}" ]]; then
-  "${SIZE}" -C --mcu=atmega328p "${ELF}"
+  "${SIZE}" --format=avr --mcu=atmega328p "${ELF}"
 fi
 
 echo "[build] Output: ${ELF}"
