@@ -90,7 +90,7 @@ static int8_t find_free_slot(void) {
 }
 
 bool decide_schedule(TargetPosition pos, uint32_t detect_ms, uint16_t evt_id) {
-    if (pos != PASS_THROUGH) { 
+    if (pos == PASS_THROUGH) {
         log_schedule_reject(detect_ms, evt_id, "pass-through"); 
         return false; 
     }
