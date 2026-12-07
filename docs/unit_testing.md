@@ -119,6 +119,38 @@ test_actuate.c:262:test_UT40_counter_pointer_reflects_subsequent_increments:PASS
 
 > All tests pass
 
+# Code coverage
+
+```
+---------------------------
+GCOV: CODE COVERAGE SUMMARY
+---------------------------
+
+test/test_actuate
+-----------------
+actuate.c | Lines executed:100.00% of 57
+actuate.c | Branches executed:100.00% of 10
+actuate.c | Taken at least once:100.00% of 10
+actuate.c | Calls executed:100.00% of 13
+actuate.c | Lines executed:100.00% of 57
+
+test/test_decide
+----------------
+decide.c | Lines executed:96.34% of 82
+decide.c | Branches executed:100.00% of 54
+decide.c | Taken at least once:94.44% of 54
+decide.c | Calls executed:88.89% of 9
+decide.c | Lines executed:96.34% of 82
+
+test/test_sense
+---------------
+sense.c | Lines executed:97.22% of 108
+sense.c | Branches executed:100.00% of 32
+sense.c | Taken at least once:87.50% of 32
+sense.c | Calls executed:96.43% of 28
+sense.c | Lines executed:97.22% of 108
+```
+
 # Submission for 'Check before system testing'
 
 >We found the following issues:
