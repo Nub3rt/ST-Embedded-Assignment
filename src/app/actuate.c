@@ -86,10 +86,10 @@ const Counters* counters_get(void) {
 }
 
 // Color counters
-void counters_inc_red(void){ s_counters.blue++; }
-void counters_inc_green(void){ s_counters.red++; }
+void counters_inc_red(void){ s_counters.red++; }
+void counters_inc_green(void){ s_counters.green++; }
 void counters_inc_blue(void){ s_counters.blue++; }
-void counters_inc_other(void){ s_counters.red++; }
+void counters_inc_other(void){ s_counters.other++; }
 
 // Auto-centering tick: return channels to center when dwell expires
 void actuate_tick(uint32_t now_ms) {
