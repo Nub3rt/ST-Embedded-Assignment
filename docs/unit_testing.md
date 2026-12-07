@@ -118,3 +118,15 @@ test_actuate.c:262:test_UT40_counter_pointer_reflects_subsequent_increments:PASS
 - `U38`: `9135e25` "fix: Increment correct color counters"
 
 > All tests pass
+
+# Submission for 'Check before system testing'
+
+>We found the following issues:
+>- Presence light wasn't turned off after object passed.
+>- In `compute_length`, the lenght calculation would cut the subseconds with the division. CRITICAL
+>- In `decide_route`, length of object wasn't examined. CRITICAL
+>- In `decide_schedule`, fix `ne` to `eq` comparison. CRITICAL
+>- In `decide`, multiple fixes to handle wrapping of time.
+>- In `actuate_fire`, return if actuating is not needed (pass through or unknown). CRITICAL
+>- In `actuate`, fixes to handle wrapping of time.
+>- In `actuate`, increment the correct color counters.
