@@ -123,8 +123,8 @@ void gpio_write(GpioPin pin, GpioLevel level) {
     volatile uint8_t* port = port_for_pin(pin);
     uint8_t bit = bit_for_pin(pin);
     if (level == GPIO_HIGH) {
-         *port |= (1<<bit); 
-        } 
+        *port |= (1<<bit);
+    }
     else { *port &= ~(1<<bit); 
     }
 }
