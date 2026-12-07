@@ -18,7 +18,7 @@
 #include "hal/gpio.h"
 #include "app/actuate.h"
 
-static struct { uint32_t total, diverted, passed, fault, red, green, blue, other; } s_counters = {0,0,0,0,0,0,0,0};
+static Counters s_counters = {0,0,0,0,0,0,0,0};
 // Auto-centering dwell timers per channel (0..2). 0 means idle/centered.
 // Zero is a valid deadline after clock rollover, so track arming separately.
 static uint32_t s_dwell_until_ms[3] = {0,0,0};
@@ -82,7 +82,7 @@ void counters_inc_fault(void) {
     s_counters.fault++;
 }
 const Counters* counters_get(void) {
-    return (const Counters*)&s_counters;
+    return &s_counters;
 }
 
 // Color counters
