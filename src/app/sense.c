@@ -74,8 +74,8 @@ static void compute_length(uint32_t t_enter, uint32_t t_exit, LengthInfo* out) {
     if (belt == 0) {
         belt = BELT_MM_PER_S; // fallback to compile-time default
     }
-    uint32_t mm = (dwell / 1000U) * (uint32_t)belt;
-    out->length_mm = (uint16_t)mm;
+    uint64_t mm = ((uint64_t)dwell * belt) / 1000U;
+    out->length_mm = (mm > UINT16_MAX) ? UINT16_MAX : (uint16_t)mm;
     out->cls = (out->length_mm < LENGTH_SMALL_MAX_MM) ? LEN_SMALL : LEN_NOT_SMALL;
 }
 
