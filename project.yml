@@ -1,0 +1,39 @@
+:project:
+  :which_ceedling: gem
+  :build_root: build
+
+:paths:
+  :test:
+    - test
+  :source:
+    - src/app
+  :include:
+    - src
+    - src/app
+    - src/utils
+    - src/drivers
+    - src/hal
+    - src/platform
+    - test/support
+
+:defines:
+  :test:
+    - TEST
+
+:plugins:
+  :enabled:
+    - gcov
+
+:gcov:
+  :utilities:
+    - gcovr
+
+:cmock:
+  :mock_prefix: mock_
+  :plugins:
+    - :ignore
+    - :callback
+
+:unity:
+  :defines:
+    - UNITY_EXCLUDE_FLOAT
