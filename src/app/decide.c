@@ -144,7 +144,8 @@ void decide_tick(uint32_t now_ms) {
     int8_t best_i = -1;
     uint32_t best_due = 0xFFFFFFFFUL;
     for (uint8_t i = 0; i < SCHED_CAPACITY; i++) {
-        if (s_schedule_queue[i].active && s_schedule_queue[i].t_due_ms <= now_ms) {
+        // Comparison also works if due time rolls over
+        if (s_schedule_queue[i].active && (now_ms - s_schedule_queue[i].t_due_ms) <= INT32_MAX) {
             if (s_schedule_queue[i].t_due_ms < best_due) { 
                 best_due = s_schedule_queue[i].t_due_ms; best_i = i; 
             }
