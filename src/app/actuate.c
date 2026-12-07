@@ -20,7 +20,9 @@
 
 static struct { uint32_t total, diverted, passed, fault, red, green, blue, other; } s_counters = {0,0,0,0,0,0,0,0};
 // Auto-centering dwell timers per channel (0..2). 0 means idle/centered.
+// Zero is a valid deadline after clock rollover, so track arming separately.
 static uint32_t s_dwell_until_ms[3] = {0,0,0};
+static uint8_t s_dwell_active[3] = {0,0,0};
 
 void actuate_init(void) {
     // Initialize presence LED and turn on illumination LEDs via HAL
@@ -45,6 +47,7 @@ void actuate_fire(TargetPosition pos) {
     // Arm auto-centering for this channel
     uint32_t now = millis();
     s_dwell_until_ms[idx] = now + SERVO_DWELL_MS;
+    s_dwell_active[idx] = 1;
 }
 
 void actuate_stop_all(void) {
@@ -52,6 +55,7 @@ void actuate_stop_all(void) {
     servo_set_pulse_us(1,1500);
     servo_set_pulse_us(2,1500);
     s_dwell_until_ms[0] = s_dwell_until_ms[1] = s_dwell_until_ms[2] = 0;
+    s_dwell_active[0] = s_dwell_active[1] = s_dwell_active[2] = 0;
 }
 
 // Counters API
@@ -91,9 +95,10 @@ void counters_inc_other(void){ s_counters.red++; }
 void actuate_tick(uint32_t now_ms) {
     for (uint8_t i = 0; i < 3; i++) {
         uint32_t until = s_dwell_until_ms[i];
-        if (until && (now_ms >= until)) {
+        // Signed distance orders nearby millisecond timestamps across rollover.
+        if (s_dwell_active[i] && (int32_t)(now_ms - until) >= 0) {
             servo_set_pulse_us(i, 1500);
-            s_dwell_until_ms[i] = 0;
+            s_dwell_active[i] = 0;
         }
     }
 }
