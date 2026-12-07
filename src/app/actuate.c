@@ -34,7 +34,13 @@ void actuate_init(void) {
 }
 
 void actuate_fire(TargetPosition pos) {
-    uint8_t idx = (pos == POS1) ? 0 : (pos == POS2) ? 1 : (pos == POS3) ? 2 : 0;
+    uint8_t idx;
+    switch (pos) {
+        case POS1: idx = 0; break;
+        case POS2: idx = 1; break;
+        case POS3: idx = 2; break;
+        default: return;
+    }
     servo_set_pulse_us(idx, 1700);
     // Arm auto-centering for this channel
     uint32_t now = millis();
