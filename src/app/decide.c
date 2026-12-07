@@ -29,6 +29,7 @@ typedef struct {
 
 static ScheduleItem s_schedule_queue[SCHED_CAPACITY];
 static uint32_t s_last_act_ms = 0;
+static bool s_has_fired = false;
 static uint32_t s_last_due_ms = 0;
 static uint16_t s_min_spacing_ms = 0;
 static uint8_t s_max_blocks_per_min = 0; // 0 = disabled
@@ -41,6 +42,7 @@ void decide_init(void) {
         s_schedule_queue[i].active = 0;
     }
     s_last_act_ms = 0;
+    s_has_fired = false;
     s_last_due_ms = 0;
 }
 void decide_set_min_spacing_ms(uint16_t ms) {
@@ -137,7 +139,7 @@ bool decide_schedule(TargetPosition pos, uint32_t detect_ms, uint16_t evt_id) {
 
 void decide_tick(uint32_t now_ms) {
     // Enforce min spacing between actual firings
-    if (s_min_spacing_ms && s_last_act_ms && (now_ms < (s_last_act_ms + s_min_spacing_ms))) { 
+    if (s_has_fired && now_ms - s_last_act_ms < s_min_spacing_ms) {
         return; 
     }
     // Find earliest due item ready to fire
@@ -156,6 +158,7 @@ void decide_tick(uint32_t now_ms) {
     log_actuate(now_ms, s_schedule_queue[best_i].pos, s_schedule_queue[best_i].event_id);
     s_schedule_queue[best_i].active = 0;
     s_last_act_ms = now_ms;
+    s_has_fired = true;
 }
 
 uint32_t decide_last_due_ms(void) {
