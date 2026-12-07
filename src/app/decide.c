@@ -150,7 +150,7 @@ void decide_tick(uint32_t now_ms) {
             }
         }
     }
-    if (best_i > 0) { return; }
+    if (best_i < 0) { return; }
     actuate_fire(s_schedule_queue[best_i].pos);
     log_actuate(now_ms, s_schedule_queue[best_i].pos, s_schedule_queue[best_i].event_id);
     s_schedule_queue[best_i].active = 0;
