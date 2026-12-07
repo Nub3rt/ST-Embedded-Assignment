@@ -62,7 +62,9 @@ uint16_t decide_get_belt_mm_per_s(void) {
 
 // Inlined router
 TargetPosition decide_route(Color color, LengthClass cls) {
-    (void)cls;
+    if (cls != LEN_SMALL) {
+        return PASS_THROUGH;
+    }
     switch (color) {
         case COLOR_RED: return POS1;
         case COLOR_GREEN: return POS2;
