@@ -1,0 +1,37 @@
+BOOT Liukuhihna firmware
+UART=115200 8N1, VL6180 continuous, low-threshold=6cm
+I2C init done
+sense: vl6180_init
+sense: vl6180_config
+sense: apds9960_init
+sense: done
+Sensors init done
+BELT: step_rate=1613 Hz, mm_per_pulse=0.31 mm, belt=50 mm/s
+DIST: D1=120mm D2=240mm D3=360mm
+*******
+COUNT t=0 total=0diverted=0 passed=0 fault=0 red=0 green=0 blue=0 other=0
+Block detected!
+color: n=3 r=201 g=263 b=318 c=742 class=3 amb=0
+DETECT t=1 id=1
+CLEAR t=1 id=1
+LENGTH t=1 id=1 len_mm=0 dwell_ms=0
+CLASSIFY t=1 id=1 color=Other len_mm=0 class=Small thr=50
+PASS t=417
+COUNT t=10000 total=1diverted=0 passed=1 fault=0 red=0 green=0 blue=0 other=1
+Block detected!
+color: n=10 r=191 g=416 b=708 c=1264 class=2 amb=0
+DETECT t=10968 id=2
+CLEAR t=11559 id=2
+LENGTH t=11559 id=2 len_mm=29 dwell_ms=591
+CLASSIFY t=11559 id=2 color=B len_mm=29 class=Small thr=50
+SCHEDULE t=11559 id=2 pos=Pos3 at=18259
+Block detected!
+color: n=10 r=803 g=262 b=350 c=1270 class=0 amb=0
+DETECT t=12094 id=3
+CLEAR t=12769 id=3
+LENGTH t=12769 id=3 len_mm=33 dwell_ms=675
+CLASSIFY t=12769 id=3 color=R len_mm=33 class=Small thr=50
+SCHEDULE t=12769 id=3 pos=Pos1 at=14669
+ACTUATE t=14669 id=3 pos=Pos1
+ACTUATE t=18259 id=2 pos=Pos3
+COUNT t=20000 total=3diverted=2 passed=1 fault=0 red=1 green=0 blue=1 other=1

@@ -1,0 +1,36 @@
+BOOT Liukuhihna firmware
+UART=115200 8N1, VL6180 continuous, low-threshold=6cm
+I2C init done
+sense: vl6180_init
+sense: vl6180_config
+sense: apds9960_init
+sense: done
+Sensors init done
+BELT: step_rate=1613 Hz, mm_per_pulse=0.31 mm, belt=50 mm/s
+DIST: D1=120mm D2=240mm D3=360mm
+*******
+COUNT t=0 total=0diverted=0 passed=0 fault=0 red=0 green=0 blue=0 other=0
+COUNT t=10000 total=0diverted=0 passed=0 fault=0 red=0 green=0 blue=0 other=0
+Block detected!
+color: n=16 r=245 g=690 b=473 c=1195 class=1 amb=0
+DETECT t=17447 id=1
+CLEAR t=18735 id=1
+LENGTH t=18735 id=1 len_mm=64 dwell_ms=1288
+CLASSIFY t=18735 id=1 color=G len_mm=64 class=NotSmall thr=50
+PASS t=19153
+COUNT t=20000 total=1diverted=0 passed=1 fault=0 red=0 green=1 blue=0 other=0
+Block detected!
+color: n=15 r=109 g=230 b=382 c=683 class=2 amb=0
+DETECT t=22676 id=2
+CLEAR t=23867 id=2
+LENGTH t=23867 id=2 len_mm=59 dwell_ms=1191
+CLASSIFY t=23867 id=2 color=B len_mm=59 class=NotSmall thr=50
+PASS t=24285
+COUNT t=30000 total=2diverted=0 passed=2 fault=0 red=0 green=1 blue=1 other=0
+COUNT t=40000 total=2diverted=0 passed=2 fault=0 red=0 green=1 blue=1 other=0
+COUNT t=50000 total=2diverted=0 passed=2 fault=0 red=0 green=1 blue=1 other=0
+COUNT t=60000 total=2diverted=0 passed=2 fault=0 red=0 green=1 blue=1 other=0
+COUNT t=70000 total=2diverted=0 passed=2 fault=0 red=0 green=1 blue=1 other=0
+COUNT t=80000 total=2diverted=0 passed=2 fault=0 red=0 green=1 blue=1 other=0
+COUNT t=90000 total=2diverted=0 passed=2 fault=0 red=0 green=1 blue=1 other=0
+COUNT t=100000 total=2diverted=0 passed=2 fault=0 red=0 green=1 blue=1 other=0

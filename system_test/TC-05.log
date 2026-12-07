@@ -1,0 +1,32 @@
+BOOT Liukuhihna firmware
+UART=115200 8N1, VL6180 continuous, low-threshold=6cm
+I2C init done
+sense: vl6180_init
+sense: vl6180_config
+sense: apds9960_init
+sense: done
+Sensors init done
+BELT: step_rate=1613 Hz, mm_per_pulse=0.31 mm, belt=50 mm/s
+DIST: D1=120mm D2=240mm D3=360mm
+*******
+COUNT t=0 total=0diverted=0 passed=0 fault=0 red=0 green=0 blue=0 other=0
+Block detected!
+color: n=3 r=174 g=225 b=271 c=638 class=3 amb=0
+DETECT t=1 id=1
+CLEAR t=1 id=1
+LENGTH t=1 id=1 len_mm=0 dwell_ms=0
+CLASSIFY t=1 id=1 color=Other len_mm=0 class=Small thr=50
+PASS t=417
+COUNT t=10000 total=1diverted=0 passed=1 fault=0 red=0 green=0 blue=0 other=1
+Block detected!
+color: n=13 r=176 g=438 b=759 c=1208 class=2 amb=0
+DETECT t=11419 id=2
+CLEAR t=12352 id=2
+LENGTH t=12352 id=2 len_mm=46 dwell_ms=933
+CLASSIFY t=12352 id=2 color=B len_mm=46 class=Small thr=50
+SCHEDULE t=12352 id=2 pos=Pos3 at=19052
+ACTUATE t=19052 id=2 pos=Pos3
+COUNT t=20000 total=2diverted=1 passed=1 fault=0 red=0 green=0 blue=1 other=1
+COUNT t=30000 total=2diverted=1 passed=1 fault=0 red=0 green=0 blue=1 other=1
+COUNT t=40000 total=2diverted=1 passed=1 fault=0 red=0 green=0 blue=1 other=1
+COUNT t=50000 total=2diverted=1 passed=1 fault=0 red=0 green=0 blue=1 other=1

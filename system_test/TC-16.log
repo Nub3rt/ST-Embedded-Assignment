@@ -1,0 +1,25 @@
+BOOT Liukuhihna firmware
+UART=115200 8N1, VL6180 continuous, low-threshold=6cm
+I2C init done
+sense: vl6180_init
+sense: vl6180_config
+sense: apds9960_init
+sense: done
+Sensors init done
+BELT: step_rate=1613 Hz, mm_per_pulse=0.31 mm, belt=50 mm/s
+DIST: D1=120mm D2=240mm D3=360mm
+*******
+COUNT t=0 total=0diverted=0 passed=0 fault=0 red=0 green=0 blue=0 other=0
+Block detected!
+color: n=0 r=0 g=0 b=0 c=0 class=3 amb=1
+DETECT t=1 id=1
+CLEAR t=1 id=1
+LENGTH t=1 id=1 len_mm=0 dwell_ms=0
+FAULT t=411 code=Ambiguous
+Block detected!
+color: n=0 r=0 g=0 b=0 c=0 class=3 amb=1
+DETECT t=9029 id=2
+CLEAR t=9406 id=2
+LENGTH t=9406 id=2 len_mm=18 dwell_ms=377
+FAULT t=9817 code=Ambiguous
+COUNT t=10000 total=2diverted=0 passed=0 fault=2 red=0 green=0 blue=0 other=0

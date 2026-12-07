@@ -1,0 +1,166 @@
+BOOT Liukuhihna firmware
+UART=115200 8N1, VL6180 continuous, low-threshold=6cm
+I2C init done
+sense: vl6180_init
+sense: vl6180_config
+sense: apds9960_init
+sense: done
+Sensors init done
+BELT: step_rate=1613 Hz, mm_per_pulse=0.31 mm, belt=50 mm/s
+DIST: D1=120mm D2=240mm D3=360mm
+*******
+COUNT t=0 total=0diverted=0 passed=0 fault=0 red=0 green=0 blue=0 other=0
+Block detected!
+color: n=3 r=153 g=197 b=237 c=559 class=3 amb=0
+DETECT t=1 id=1
+CLEAR t=1 id=1
+LENGTH t=1 id=1 len_mm=0 dwell_ms=0
+CLASSIFY t=1 id=1 color=Other len_mm=0 class=Small thr=50
+PASS t=417
+COUNT t=10000 total=1diverted=0 passed=1 fault=0 red=0 green=0 blue=0 other=1
+Block detected!
+color: n=10 r=749 g=247 b=325 c=1185 class=0 amb=0
+DETECT t=14115 id=2
+CLEAR t=14790 id=2
+LENGTH t=14790 id=2 len_mm=33 dwell_ms=675
+CLASSIFY t=14790 id=2 color=R len_mm=33 class=Small thr=50
+SCHEDULE t=14790 id=2 pos=Pos1 at=16690
+ACTUATE t=16690 id=2 pos=Pos1
+Block detected!
+color: n=12 r=149 g=230 b=338 c=702 class=2 amb=0
+DETECT t=17846 id=3
+CLEAR t=18736 id=3
+LENGTH t=18736 id=3 len_mm=44 dwell_ms=890
+CLASSIFY t=18736 id=3 color=B len_mm=44 class=Small thr=50
+SCHEDULE t=18736 id=3 pos=Pos3 at=25436
+COUNT t=20000 total=3diverted=2 passed=1 fault=0 red=1 green=0 blue=1 other=1
+Block detected!
+color: n=16 r=283 g=816 b=584 c=1366 class=1 amb=0
+DETECT t=21593 id=4
+CLEAR t=22883 id=4
+LENGTH t=22883 id=4 len_mm=64 dwell_ms=1290
+CLASSIFY t=22883 id=4 color=G len_mm=64 class=NotSmall thr=50
+PASS t=23301
+ACTUATE t=25436 id=3 pos=Pos3
+Block detected!
+color: n=25 r=129 g=224 b=333 c=633 class=2 amb=0
+DETECT t=26253 id=5
+CLEAR t=28495 id=5
+LENGTH t=28495 id=5 len_mm=112 dwell_ms=2242
+CLASSIFY t=28495 id=5 color=B len_mm=112 class=NotSmall thr=50
+PASS t=28913
+COUNT t=30000 total=5diverted=2 passed=3 fault=0 red=1 green=1 blue=2 other=1
+Block detected!
+color: n=13 r=621 g=720 b=497 c=1552 class=3 amb=0
+DETECT t=30369 id=6
+CLEAR t=31375 id=6
+LENGTH t=31375 id=6 len_mm=50 dwell_ms=1006
+CLASSIFY t=31375 id=6 color=Other len_mm=50 class=NotSmall thr=50
+PASS t=31794
+Block detected!
+color: n=12 r=172 g=474 b=720 c=1035 class=2 amb=0
+DETECT t=34802 id=7
+CLEAR t=35639 id=7
+LENGTH t=35639 id=7 len_mm=41 dwell_ms=837
+CLASSIFY t=35639 id=7 color=B len_mm=41 class=Small thr=50
+SCHEDULE t=35639 id=7 pos=Pos3 at=42339
+Block detected!
+COUNT t=40000 total=7diverted=3 passed=4 fault=0 red=1 green=1 blue=3 other=2
+color: n=16 r=329 g=844 b=683 c=1447 class=1 amb=0
+DETECT t=38430 id=8
+CLEAR t=39775 id=8
+LENGTH t=39775 id=8 len_mm=67 dwell_ms=1345
+CLASSIFY t=39775 id=8 color=G len_mm=67 class=NotSmall thr=50
+PASS t=40193
+ACTUATE t=42339 id=7 pos=Pos3
+Block detected!
+color: n=10 r=875 g=372 b=462 c=1503 class=0 amb=0
+DETECT t=44596 id=9
+CLEAR t=45229 id=9
+LENGTH t=45229 id=9 len_mm=31 dwell_ms=633
+CLASSIFY t=45229 id=9 color=R len_mm=31 class=Small thr=50
+SCHEDULE t=45229 id=9 pos=Pos1 at=47129
+ACTUATE t=47129 id=9 pos=Pos1
+Block detected!
+color: n=12 r=162 g=404 b=680 c=1057 class=2 amb=0
+DETECT t=47553 id=10
+CLEAR t=48411 id=10
+LENGTH t=48411 id=10 len_mm=42 dwell_ms=858
+CLASSIFY t=48411 id=10 color=B len_mm=42 class=Small thr=50
+SCHEDULE t=48411 id=10 pos=Pos3 at=55111
+COUNT t=50000 total=10diverted=5 passed=5 fault=0 red=2 green=2 blue=4 other=2
+Block detected!
+color: n=12 r=303 g=796 b=576 c=1418 class=1 amb=0
+DETECT t=51470 id=11
+CLEAR t=52316 id=11
+LENGTH t=52316 id=11 len_mm=42 dwell_ms=846
+CLASSIFY t=52316 id=11 color=G len_mm=42 class=Small thr=50
+SCHEDULE t=52316 id=11 pos=Pos2 at=56616
+ACTUATE t=55111 id=10 pos=Pos3
+Block detected!
+ACTUATE t=56616 id=11 pos=Pos2
+color: n=14 r=638 g=793 b=536 c=1553 class=1 amb=0
+DETECT t=55623 id=12
+CLEAR t=56673 id=12
+LENGTH t=56673 id=12 len_mm=52 dwell_ms=1050
+CLASSIFY t=56673 id=12 color=G len_mm=52 class=NotSmall thr=50
+PASS t=57092
+COUNT t=60000 total=12diverted=6 passed=6 fault=0 red=2 green=4 blue=4 other=2
+Block detected!
+color: n=11 r=656 g=241 b=313 c=1092 class=0 amb=0
+DETECT t=60633 id=13
+CLEAR t=61348 id=13
+LENGTH t=61348 id=13 len_mm=35 dwell_ms=715
+CLASSIFY t=61348 id=13 color=R len_mm=35 class=Small thr=50
+SCHEDULE t=61348 id=13 pos=Pos1 at=63248
+ACTUATE t=63248 id=13 pos=Pos1
+Block detected!
+color: n=12 r=306 g=709 b=545 c=1470 class=1 amb=0
+DETECT t=64700 id=14
+CLEAR t=65574 id=14
+LENGTH t=65574 id=14 len_mm=43 dwell_ms=874
+CLASSIFY t=65574 id=14 color=G len_mm=43 class=Small thr=50
+SCHEDULE t=65574 id=14 pos=Pos2 at=69874
+Block detected!
+color: n=14 r=1011 g=1039 b=674 c=2357 class=3 amb=0
+DETECT t=68308 id=15
+CLEAR t=69341 id=15
+LENGTH t=69341 id=15 len_mm=51 dwell_ms=1033
+CLASSIFY t=69341 id=15 color=Other len_mm=51 class=NotSmall thr=50
+PASS t=69760
+ACTUATE t=69874 id=14 pos=Pos2
+COUNT t=70000 total=15diverted=8 passed=7 fault=0 red=3 green=5 blue=4 other=3
+Block detected!
+color: n=12 r=133 g=327 b=613 c=976 class=2 amb=0
+DETECT t=72498 id=16
+CLEAR t=73366 id=16
+LENGTH t=73366 id=16 len_mm=43 dwell_ms=868
+CLASSIFY t=73366 id=16 color=B len_mm=43 class=Small thr=50
+SCHEDULE t=73366 id=16 pos=Pos3 at=80066
+Block detected!
+color: n=12 r=299 g=821 b=607 c=1435 class=1 amb=0
+DETECT t=75493 id=17
+CLEAR t=76349 id=17
+LENGTH t=76349 id=17 len_mm=42 dwell_ms=856
+CLASSIFY t=76349 id=17 color=G len_mm=42 class=Small thr=50
+SCHEDULE t=76349 id=17 pos=Pos2 at=80649
+Block detected!
+color: n=10 r=710 g=204 b=273 c=1058 class=0 amb=0
+DETECT t=77236 id=18
+CLEAR t=77930 id=18
+LENGTH t=77930 id=18 len_mm=34 dwell_ms=694
+CLASSIFY t=77930 id=18 color=R len_mm=34 class=Small thr=50
+SCHEDULE t=77930 id=18 pos=Pos1 at=79830
+ACTUATE t=79830 id=18 pos=Pos1
+COUNT t=80000 total=18diverted=11 passed=7 fault=0 red=4 green=6 blue=5 other=3
+Block detected!
+ACTUATE t=80830 id=16 pos=Pos3
+ACTUATE t=81830 id=17 pos=Pos2
+color: n=12 r=119 g=207 b=320 c=605 class=2 amb=0
+DETECT t=80805 id=19
+CLEAR t=81719 id=19
+LENGTH t=81719 id=19 len_mm=45 dwell_ms=914
+CLASSIFY t=81719 id=19 color=B len_mm=45 class=Small thr=50
+SCHEDULE t=81719 id=19 pos=Pos3 at=88419
+ACTUATE t=88419 id=19 pos=Pos3
+COUNT t=90000 total=19diverted=12 passed=7 fault=0 red=4 green=6 blue=6 other=3

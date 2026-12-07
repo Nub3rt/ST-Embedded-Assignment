@@ -1,0 +1,94 @@
+BOOT Liukuhihna firmware
+UART=115200 8N1, VL6180 continuous, low-threshold=6cm
+I2C init done
+sense: vl6180_init
+sense: vl6180_config
+sense: apds9960_init
+sense: done
+Sensors init done
+BELT: step_rate=1613 Hz, mm_per_pulse=0.31 mm, belt=50 mm/s
+DIST: D1=120mm D2=240mm D3=360mm
+*******
+COUNT t=0 total=0diverted=0 passed=0 fault=0 red=0 green=0 blue=0 other=0
+Block detected!
+COUNT t=10000 total=0diverted=0 passed=0 fault=0 red=0 green=0 blue=0 other=0
+color: n=8 r=1025 g=847 b=539 c=2258 class=3 amb=0
+DETECT t=9468 id=1
+CLEAR t=9902 id=1
+LENGTH t=9902 id=1 len_mm=21 dwell_ms=434
+CLASSIFY t=9902 id=1 color=Other len_mm=21 class=Small thr=50
+PASS t=10320
+Block detected!
+color: n=8 r=520 g=202 b=263 c=891 class=0 amb=0
+DETECT t=12918 id=2
+CLEAR t=13335 id=2
+LENGTH t=13335 id=2 len_mm=20 dwell_ms=417
+CLASSIFY t=13335 id=2 color=R len_mm=20 class=Small thr=50
+SCHEDULE t=13335 id=2 pos=Pos1 at=15235
+ACTUATE t=15235 id=2 pos=Pos1
+Block detected!
+color: n=12 r=1207 g=1847 b=2011 c=4246 class=3 amb=0
+DETECT t=16036 id=3
+CLEAR t=16887 id=3
+LENGTH t=16887 id=3 len_mm=42 dwell_ms=851
+CLASSIFY t=16887 id=3 color=Other len_mm=42 class=Small thr=50
+PASS t=17306
+Block detected!
+COUNT t=20000 total=3diverted=1 passed=2 fault=0 red=1 green=0 blue=0 other=2
+color: n=9 r=225 g=523 b=744 c=1227 class=2 amb=0
+DETECT t=19885 id=4
+CLEAR t=20455 id=4
+LENGTH t=20455 id=4 len_mm=28 dwell_ms=570
+CLASSIFY t=20455 id=4 color=B len_mm=28 class=Small thr=50
+SCHEDULE t=20455 id=4 pos=Pos3 at=27155
+Block detected!
+color: n=8 r=603 g=424 b=511 c=1405 class=3 amb=0
+DETECT t=22728 id=5
+CLEAR t=23122 id=5
+LENGTH t=23122 id=5 len_mm=19 dwell_ms=394
+CLASSIFY t=23122 id=5 color=Other len_mm=19 class=Small thr=50
+PASS t=23540
+Block detected!
+color: n=12 r=303 g=797 b=575 c=1420 class=1 amb=0
+DETECT t=25093 id=6
+CLEAR t=25934 id=6
+LENGTH t=25934 id=6 len_mm=42 dwell_ms=841
+CLASSIFY t=25934 id=6 color=G len_mm=42 class=Small thr=50
+SCHEDULE t=25934 id=6 pos=Pos2 at=30234
+ACTUATE t=27155 id=4 pos=Pos3
+Block detected!
+color: n=10 r=826 g=401 b=483 c=1501 class=0 amb=0
+DETECT t=28724 id=7
+CLEAR t=29338 id=7
+LENGTH t=29338 id=7 len_mm=30 dwell_ms=614
+CLASSIFY t=29338 id=7 color=R len_mm=30 class=Small thr=50
+SCHEDULE t=29338 id=7 pos=Pos1 at=31238
+COUNT t=30000 total=7diverted=4 passed=3 fault=0 red=2 green=1 blue=1 other=3
+ACTUATE t=30234 id=6 pos=Pos2
+ACTUATE t=31238 id=7 pos=Pos1
+Block detected!
+color: n=9 r=674 g=381 b=455 c=1395 class=0 amb=0
+DETECT t=32377 id=8
+CLEAR t=32945 id=8
+LENGTH t=32945 id=8 len_mm=28 dwell_ms=568
+CLASSIFY t=32945 id=8 color=R len_mm=28 class=Small thr=50
+SCHEDULE t=32945 id=8 pos=Pos1 at=34845
+ACTUATE t=34845 id=8 pos=Pos1
+Block detected!
+color: n=10 r=720 g=436 b=505 c=1403 class=0 amb=0
+DETECT t=35535 id=9
+CLEAR t=36204 id=9
+LENGTH t=36204 id=9 len_mm=33 dwell_ms=669
+CLASSIFY t=36204 id=9 color=R len_mm=33 class=Small thr=50
+SCHEDULE t=36204 id=9 pos=Pos1 at=38104
+ACTUATE t=38104 id=9 pos=Pos1
+Block detected!
+COUNT t=40000 total=9diverted=6 passed=3 fault=0 red=4 green=1 blue=1 other=3
+color: n=9 r=243 g=612 b=874 c=1426 class=2 amb=0
+DETECT t=39894 id=10
+CLEAR t=40447 id=10
+LENGTH t=40447 id=10 len_mm=27 dwell_ms=553
+CLASSIFY t=40447 id=10 color=B len_mm=27 class=Small thr=50
+SCHEDULE t=40447 id=10 pos=Pos3 at=47147
+ACTUATE t=47147 id=10 pos=Pos3
+COUNT t=50000 total=10diverted=7 passed=3 fault=0 red=4 green=1 blue=2 other=3
