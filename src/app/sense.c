@@ -121,6 +121,8 @@ static inline void end_session(uint32_t end_ms) {
     s_current_event.present = 0;
     s_current_event.t_exit_ms = end_ms;
     s_above_count = 0;
+    // Turn off presence LED after object passed
+    gpio_write(GPIO_PIN_PRESENCE_LED, GPIO_LOW);
 }
 
 // In low-threshold interrupt mode, VL6180 asserts GPIO1 when range is below
